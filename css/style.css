@@ -1,0 +1,819 @@
+/* =========================
+  1. reset & base
+========================= */
+html,
+button {
+  font-family: hiragino-mincho-pron, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+html {
+  color: #511B0E;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+@media screen and (min-width: 1150px) {
+  body {
+    margin: 0;
+  }
+}
+@media screen and (max-width: 1149px) {
+  body {
+    margin: 0;
+  }
+}
+@media screen and (max-width: 767px) {
+  body {
+    margin: 0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "hiragino-mincho-pron", "Hiragino Mincho ProN", serif;
+  color: #565656;
+  background-color: #fffefd;
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 36px;
+  letter-spacing: 0.2em;
+  font-family: "Marcellus", "hiragino-mincho-pron", "Hiragino Mincho ProN", serif;
+}
+
+img {
+  border: 0;
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  font-family: "Hiragino Kaku Gothic ProN", "hiragino-kaku-gothic-pron", sans-serif;
+}
+
+a {
+  color: #511B0E;
+  transition: all 0.3s ease;
+  display: block;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 1150px) {
+  a:hover {
+    opacity: 0.8;
+  }
+}
+
+
+/* =========================
+  2. 共通レイアウト
+========================= */
+section {
+  padding: 10px 0;
+}
+
+.section_head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* =========================
+  3. HEADER
+========================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background-color: #ffffff;
+  height: 100px;
+}
+
+
+.header__inner {
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+}
+
+.header__logo {
+  width: 70px;
+  background-color: #555555;
+}
+
+.header__logo img {
+  width: 100%;
+}
+
+/* PCナビ */
+#g-nav {
+  flex: 1;
+}
+
+#g-nav-list {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#g-nav-list ul {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+#g-nav-list ul li a {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+
+/* ハンバーガーはPCでは非表示 */
+.openbtn {
+  display: none;
+}
+
+@media screen and (max-width: 1149px) {
+  .header {
+    height: 80px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .header__inner {
+    padding: 10px 15px 40px;
+  }
+   .header__logo {
+    width: 40px;
+  }
+}
+
+
+/* =========================
+  4. MV（メインビジュアル）
+========================= */
+
+.mv {
+  margin: 0;
+  height: vh;
+  overflow: hidden;
+}
+
+.mv_img {
+  margin: 0;
+  padding-top: 100px;
+  line-height: 0;
+  height: 100%;
+}
+
+.mv_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* ドットの部分 */
+.mv_pager {
+  text-align: center;
+  padding: 24px 0 24px;
+  background-color: #fffefd;
+}
+
+.mv_pager-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 6px;
+  border-radius: 100%;
+  border: none;
+  background-color: #d6d6d6;
+  cursor: default;
+}
+
+.mv_pager-dot.is-active {
+  background-color: #555555;
+}
+
+/* =========================
+  6. CONCEPT
+========================= */
+
+.concept {
+  background-color: #fffefd;
+}
+
+.concept_inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0px 0px 140px;
+  position: relative;
+}
+
+.concept .section_head {
+  margin-bottom: 72px;
+}
+
+.section_head_sub {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  margin: 0;
+}
+
+.section_head p{
+  font-size: 18px;
+}
+
+.concept_text {
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.concept_text p {
+  margin: 0 0 16px;
+}
+
+
+.concept_img {
+  position: absolute;
+}
+
+.concept_img img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* 左の大きめ画像 */
+.concept_img--left {
+  left: 0;
+  top: 80px;
+  width: 240px;
+}
+
+/* 右上の小さめ画像 */
+.concept_img--top-right {
+  right: -50px;
+  top: 40px;
+  width: 220px;
+}
+
+/* 右下の縦長画像 */
+.concept_img--bottom-right {
+  right: 0;
+  top: 300px;
+  width: 200px;
+}
+
+/* =========================
+  7. LINEUP
+========================= */
+
+.lineup {
+  background-color: #fffefd;
+}
+
+.lineup_inner {
+  margin: 0 auto;
+  padding: 120px 0px 160px;
+}
+
+.lineup_row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 100px;
+  position: relative;
+}
+
+.lineup_row:last-child {
+  margin-bottom: 0;
+}
+
+.lineup_media,
+.lineup_content {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.lineup_media {
+  position: relative;
+  height: 100%;
+}
+
+.lineup_media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  display: block;
+}
+
+.lineup_row--01.lineup_media img,
+.lineup_row--02.lineup_media img {
+  object-position: bottom center;
+}
+
+/* PC の lineUp 行の高さを固定 */
+@media screen and (min-width: 1150px) {
+  .lineup_row {
+    height: 450px;
+  }
+}
+
+/* 画像の角丸（左右で使い分け） */
+.img_left {
+  border-radius: 0 200px 30px 0;
+}
+
+.img_right {
+  border-radius: 200px 0 0 30px;
+}
+
+/* テキスト側のスタイル */
+  .lineup_content {
+    line-height: 2;
+    color: #565656;
+    padding: 0 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .content-right{
+    justify-content: right;
+    margin-right: 80px;
+  }
+
+  .content-left{
+    justify-content: left;
+    margin-left: 80px;
+  }
+
+.lineup_content-inner {
+  max-width: 480px;  /* テキストブロックの横幅を制限して中央寄せ */
+  width: 100%;
+}
+
+.lineup_row--reverse {
+  flex-direction: row-reverse;
+}
+
+.lineup_row--reverse .lineup_content {
+  padding: 0 40px;  /* 反転行も同じ左右余白だけにする */
+}
+
+/* 大きな番号 */
+.lineup_num {
+  position: absolute;
+  font-size: 200px;
+  line-height: 1;
+  font-family: "hiragino-mincho-pron", "Hiragino Mincho ProN", serif;
+  color: #e5ebf1;
+  pointer-events: none;
+  top: -40px;
+  right: -40px;
+}
+
+/* 02 行（反転レイアウトのときは左上） */
+.lineup_row--reverse .lineup_num {
+  right: auto;
+  left: -40px;
+}
+
+/* 03 行だけ少し下げる */
+.lineup_row--03 .lineup_num {
+  top: -20px;
+}
+
+/* タイトルなど */
+.lineup_title {
+  position: relative;
+  display: block;
+  letter-spacing: 0.16em;
+  margin: 0 0 32px;
+  padding-bottom: 16px;
+  line-height: 1.6;
+}
+
+.lineup_title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #c8c8c8;
+}
+
+/* SHINGETSU・MANGETSU を1行キープ */
+.lineup_title_main {
+  white-space: nowrap;
+}
+
+.lineup_lead {
+  margin: 0;
+}
+
+/* =========================
+  8. PRODUCTS
+========================= */
+
+.products {
+  background-color: #f4f7f9;
+  padding: 120px 0 140px;
+}
+
+.products_inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section_title-en {
+  font-size: 32px;
+  letter-spacing: 0.2em;
+  font-family: "Marcellus", "hiragino-mincho-pron", "Hiragino Mincho ProN", serif;
+  margin: 0 0 8px;
+}
+
+.section_title-ja {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  margin: 0 0 40px;
+}
+
+.products_lead {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  font-size: 12px;
+  line-height: 2;
+  text-align: center;
+}
+
+.products_grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 60px 60px;
+}
+
+.products_card {
+  text-align: left;
+}
+
+.products_thumb {
+  margin-bottom: 16px;
+}
+
+.products_thumb img{
+  border-radius: 10px 10px 0 0;
+}
+
+.products_name-ja {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  margin: 0 0 4px;
+}
+
+.products_name-en {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  margin: 0 0 10px;
+}
+
+.products_text {
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* 4つめのカードだけ、1列目の下に来るように */
+.products_grid .products_card:nth-child(4) {
+  grid-column: 1 / 2;
+}
+
+/* =========================
+  9. COMPANY
+========================= */
+
+.company {
+  background-color: #fff;
+  padding: 140px 0 160px;
+}
+
+.company_inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.company .section_head {
+  margin-bottom: 56px;
+}
+
+.company_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 2;
+  border-bottom: 1px solid #595959;
+}
+
+.company_row th,
+.company_row td {
+  padding: 18px 0;
+}
+
+.company_row th {
+  width: 140px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-align: left;
+  padding-right: 24px;
+  white-space: nowrap;
+  border-top: 2px solid #595959;
+}
+
+.company_row td {
+  border-top: 1px solid #d6d6d6;
+  padding-left: 80px;
+}
+
+/* =========================
+  10. FOOTER
+========================= */
+
+.footer {
+  background-color: #f4f5f6;
+  margin-top: 140px;
+}
+
+.footer__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 0 24px;
+}
+
+.footer__content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+.footer__logo img {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
+.footer__nav .footer__list {
+  display: flex;
+  gap: 40px;
+}
+
+.footer__item a {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.footer__copy {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+@media screen and (max-width: 960px) {
+  .header__inner {
+    padding: 10px 16px;
+  }
+
+  .header__logo {
+    width: 48px;
+  }
+
+  /* ハンバーガーを出して、PCナビはJSで制御する想定 */
+  .openbtn {
+    display: block;
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 1100;
+  }
+
+  .openbtn span {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background-color: #333;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  .openbtn span:nth-of-type(1) {
+    top: 12px;
+  }
+
+  .openbtn span:nth-of-type(2) {
+    top: 19px;
+  }
+
+  .openbtn span:nth-of-type(3) {
+    top: 26px;
+  }
+
+  /* ナビ全画面（JSで panelactive を付け外し） */
+  #g-nav {
+    position: fixed;
+    top: 0;
+    right: -120%;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.95);
+    transition: 0.3s;
+  }
+
+  #g-nav.panelactive {
+    right: 0;
+  }
+
+  #g-nav-list {
+    display: block;
+    margin-top: 80px;
+  }
+
+  #g-nav-list ul {
+    display: block;
+    text-align: center;
+  }
+
+  #g-nav-list li + li {
+    border-top: 1px solid #e5e5e5;
+  }
+
+  #g-nav-list li a {
+    display: block;
+    padding: 16px 0;
+    font-size: 14px;
+  }
+
+  .mv {
+    margin-top: 72px; /* SPヘッダーの高さに合わせて少し小さく */
+  }
+
+  .mv_pager {
+    padding-bottom: 40px;
+  }
+
+  /* CONCEPT: SPレイアウト */
+  .concept_inner {
+    padding: 80px 16px 80px;
+  }
+
+  .concept_content {
+    position: static;
+  }
+
+  .concept_images {
+    position: static;
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .concept_img {
+    position: static;
+    width: 45%;
+    max-width: 220px;
+  }
+
+  .concept_img img {
+    border-radius: 12px;
+  }
+
+  /* LINEUP: SPレイアウト */
+  .lineup_inner {
+    padding: 80px 16px 80px;
+  }
+
+  .lineup_row {
+    display: block;
+    margin-bottom: 80px;
+  }
+
+  .lineup_media,
+  .lineup_content {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .lineup_content {
+    display: block;
+    padding: 24px 0 0;
+  }
+
+  .lineup_row--reverse .lineup_content {
+    padding: 24px 0 0;
+  }
+
+  .lineup_num {
+    font-size: 120px;
+    top: -24px;
+    right: auto;
+    left: 8px;
+  }
+
+  /* PRODUCTS: SP レイアウト */
+  .products {
+    padding: 80px 0;
+  }
+
+  .products_inner {
+    padding: 0 16px;
+  }
+
+  .products_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+
+  .products_grid .products_card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  /* COMPANY: SP レイアウト */
+  .company {
+    padding: 80px 0 100px;
+  }
+
+  .company_inner {
+    padding: 0 16px;
+  }
+
+  .company_row th {
+    width: 100px;
+    padding-right: 16px;
+  }
+
+  .company_row td {
+    padding-left: 24px;
+  }
+
+  /* FOOTER: SP レイアウト */
+  .footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer__nav .footer__list {
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+}
